@@ -1,0 +1,6 @@
+@BibliotekaK32_HostAddress = http://localhost:5212
+
+GET {{BibliotekaK32_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
