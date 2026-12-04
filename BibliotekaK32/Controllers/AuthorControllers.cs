@@ -9,6 +9,7 @@ using System.Runtime.ExceptionServices;
 
 namespace BibliotekaK32.Controllers
 {
+    [Route("authors")]
     [ApiController]//RESTAPI syignal -> auto validation of DTO's
     public class AuthorsControllers : ControllerBase
     {
@@ -24,7 +25,9 @@ namespace BibliotekaK32.Controllers
         [HttpGet] //customer side
         public async Task<ActionResult<IEnumerable<AuthorOutputDTO>>> GetAuthors()//serwer side
         {
-            var author = await _context.Authors.AsNoTracking().Select(x => new AuthorOutputDTO 
+            var author = await _context.Authors
+                .AsNoTracking()
+                .Select(x => new AuthorOutputDTO 
             {
                 Id = x.Id,
                 FirstName = x.FirstName,
@@ -35,7 +38,7 @@ namespace BibliotekaK32.Controllers
 
         }
 
-        [HttpGet("{id}")]
+        [HttpGet("{id}")] // wyszukanie po id
         public async Task<ActionResult<AuthorOutputDTO>> GetAuthor(long id)
         {
 
@@ -58,8 +61,8 @@ namespace BibliotekaK32.Controllers
         }
 
 
-        [HttpPost]
-        public async Task<ActionResult<AuthorInputDTO>> CreateAuthor(AuthorInputDTO dto)
+        [HttpPost] // dodanie Autora przez POST
+        public async Task<ActionResult<AuthorOutputDTO>> CreateAuthor(AuthorInputDTO dto)
         {
             var author = new Author//creating object
             {
@@ -81,8 +84,37 @@ namespace BibliotekaK32.Controllers
             return CreatedAtAction(nameof(GetAuthor), new {id= author.Id}, output);//201 created
            
         }
-       
+
+        [HttpPut("{id}")]//aktualizacja systemu przez PUT
+        public async Task<IActionResult> CreateAuthorID(AuthorInputDTO input, long id)
+        {
+            if(id< int.MinValue || id > int.MaxValue) return NotFound();
+
+            var author = await _context.Authors.FindAsync((int)id);
+            if (author == null) return NotFound();
+
+            author.FirstName = input.FirstName;
+            author.LastName = input.LastName;
+            await _context.SaveChangesAsync();
+
+            return NoContent();
+        }
 
 
+        [HttpDelete("{id}")]
+        public async Task<IActionResult> DeleteAuthor(long id)
+        {
+
+            if(id<int.MinValue || id > int.MaxValue) return NotFound();
+
+            var author = await _context.Authors.FindAsync((int)id);
+            if (author == null) return NotFound();
+
+            _context.Authors.Remove(author);
+            await _context.SaveChangesAsync();
+
+            return NoContent();
+
+        }
     }
 }
