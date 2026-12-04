@@ -1,13 +1,8 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using BibliotekaK32.Models;
 using BibliotekaK32.DTOs;
-using Microsoft.AspNetCore.Authorization;
 using BibliotekaK32.Data;
-using Microsoft.EntityFrameworkCore.Storage;
 using Microsoft.EntityFrameworkCore;
-using System.Runtime.ExceptionServices;
-using System.Numerics;
-using System.Security.Cryptography.X509Certificates;
 
 namespace BibliotekaK32.Controllers
 {
@@ -120,7 +115,7 @@ namespace BibliotekaK32.Controllers
             if (id < int.MinValue || id > int.MaxValue) return NotFound();//404
 
             var book = await _context.Books.FindAsync((int)id);
-            if (book == null) return NotFound();//czm tu nie bad request
+            if (book == null) return NotFound();
 
             var author = await _context.Authors.FindAsync(dto.AuthorId!.Value);
             if (author == null) return BadRequest();

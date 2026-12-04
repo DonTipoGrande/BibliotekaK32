@@ -17,9 +17,7 @@ var db =scope.ServiceProvider.GetRequiredService<LibraryContext>();
 db.Database.Migrate();
 
 app.UseAuthorization();
-
-app.MapControllers();
 app.UseDefaultFiles();
 app.UseStaticFiles();
-
+app.MapControllers();
 app.Run();

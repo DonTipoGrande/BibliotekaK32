@@ -1,11 +1,9 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using BibliotekaK32.Models;
 using BibliotekaK32.DTOs;
-using Microsoft.AspNetCore.Authorization;
 using BibliotekaK32.Data;
-using Microsoft.EntityFrameworkCore.Storage;
 using Microsoft.EntityFrameworkCore;
-using System.Runtime.ExceptionServices;
+
 
 namespace BibliotekaK32.Controllers
 {
