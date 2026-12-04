@@ -7,7 +7,7 @@ var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllers();//szukanie w controllers
 builder.Services.AddDbContext<LibraryContext>(options =>
-options.UseSqlite(builder.Configuration.GetConnectionString("DefaultConnection" ?? "Data Source = library.db"))
+options.UseSqlite(builder.Configuration.GetConnectionString("DefaultConnection") ?? "Data Source=library.db")
 );
 
 var app = builder.Build();
